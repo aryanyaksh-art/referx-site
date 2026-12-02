@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ReferX Palette Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#0c0705; --fg:#f4ebdf; --muted:#b9a999; --line:rgba(244,235,223,.16); }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#080403; color:var(--fg); font-family:"Hanken Grotesk",system-ui,sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; padding:56px 24px 96px; }
+  h1 { font-size:2.4rem; margin:0 0 .4rem; letter-spacing:-.02em; font-weight:600; }
+  .lede { color:var(--muted); margin:0 0 3rem; max-width:62ch; line-height:1.55; }
+  .option { margin-bottom:5rem; }
+  .option > h2 { display:flex; align-items:baseline; gap:.8rem; font-size:1.5rem; margin:0 0 .35rem; font-weight:600; letter-spacing:-.01em; }
+  .tag { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; padding:.25rem .6rem; border-radius:999px; background:var(--accent); color:#0c0705; font-weight:700; }
+  .option > p { color:var(--muted); margin:0 0 1.4rem; max-width:70ch; line-height:1.55; }
+  .grid { display:grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap:24px; align-items:start; }
+  @media (max-width: 900px) { .grid { grid-template-columns:1fr; } }
+
+  /* mini hero mockup */
+  .hero { position:relative; aspect-ratio:16/10; border-radius:16px; overflow:hidden; border:1px solid var(--line);
+    background: radial-gradient(60% 55% at 50% 62%, var(--glow) 0%, transparent 70%), linear-gradient(180deg, var(--b1), var(--b2)); }
+  .nav { position:absolute; inset:0 0 auto 0; display:flex; justify-content:space-between; align-items:center; padding:3.2% 4%; font-size:clamp(7px,1vw,12px); letter-spacing:.06em; text-transform:uppercase; }
+  .logo { font-family:Yellowtail,cursive; font-size:clamp(14px,2.4vw,26px); color:var(--accent); text-transform:none; letter-spacing:0; }
+  .links { display:flex; gap:2.2em; opacity:.9; }
+  .login { border:1px solid var(--line); border-radius:999px; padding:.55em 1.3em; font-weight:600; }
+  .words { position:absolute; top:15%; left:0; right:0; display:grid; grid-template-columns:1fr 24% 1fr; font-family:Yellowtail,cursive; font-size:clamp(34px,8.6vw,100px); line-height:1; text-shadow:0 6px 30px rgba(0,0,0,.45); }
+  .words span:first-child { justify-self:end; padding-right:1%; } .words span:last-child { grid-column:3; justify-self:start; padding-left:1%; }
+  .rule { position:absolute; left:6%; right:6%; top:68%; height:1px; background:linear-gradient(90deg,transparent,var(--accent) 18%,var(--accent) 82%,transparent); opacity:.85; box-shadow:0 0 14px var(--glow); }
+  .gift { position:absolute; left:50%; top:39%; width:17%; aspect-ratio:1/1; transform:translateX(-50%) rotate(-4deg); }
+  .gift .box { position:absolute; inset:22% 0 0 0; border-radius:8%; background:linear-gradient(160deg, color-mix(in srgb, var(--accent) 100%, #fff 8%), color-mix(in srgb, var(--accent) 100%, #000 28%)); box-shadow:0 18px 30px rgba(0,0,0,.5); }
+  .gift .lid { position:absolute; left:-4%; right:-4%; top:12%; height:24%; border-radius:8%; background:linear-gradient(160deg, color-mix(in srgb, var(--accent) 100%, #fff 14%), color-mix(in srgb, var(--accent) 100%, #000 18%)); box-shadow:0 8px 14px rgba(0,0,0,.35); }
+  .gift .rv { position:absolute; left:42%; width:16%; top:12%; bottom:0; background:var(--cream); opacity:.95; border-radius:4px; }
+  .gift .bow { position:absolute; left:50%; top:-2%; width:56%; height:22%; transform:translateX(-50%); }
+  .gift .bow i { position:absolute; top:0; width:46%; height:100%; border:.55em solid var(--cream); border-radius:50% 50% 50% 50%; }
+  .gift .bow i:first-child { left:0; transform:rotate(-24deg); } .gift .bow i:last-child { right:0; transform:rotate(24deg); }
+  .cta { position:absolute; left:50%; bottom:6%; transform:translateX(-50%); background:var(--accent); color:#0c0705; font-weight:700; font-size:clamp(7px,1vw,12px); letter-spacing:.06em; text-transform:uppercase; padding:.9em 1.8em; border-radius:999px; }
+  .info { position:absolute; right:4%; bottom:12%; width:24%; font-size:clamp(7px,.95vw,12px); line-height:1.5; color:var(--muted); }
+  .info b { display:block; color:var(--fg); font-size:1.5em; font-weight:500; margin-bottom:.3em; } .info b em { font-family:Yellowtail,cursive; font-style:normal; color:var(--accent2); font-size:1.5em; }
+  .dots { position:absolute; left:3.5%; top:46%; display:grid; gap:10px; } .dots i { width:7px; height:7px; border-radius:50%; background:var(--fg); opacity:.45; } .dots i.on { opacity:1; box-shadow:0 0 0 3px var(--b1), 0 0 0 4px var(--accent2); }
+  .chip { position:absolute; left:60%; top:46%; font-size:clamp(7px,.9vw,11px); font-weight:700; padding:.5em .9em; border-radius:999px; background:var(--accent2); color:var(--onaccent2); box-shadow:0 8px 20px rgba(0,0,0,.4); }
+
+  /* right column */
+  .panel { border:1px solid var(--line); border-radius:16px; padding:20px; background:rgba(255,255,255,.02); }
+  .panel h3 { margin:0 0 .9rem; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .sw { display:grid; grid-template-columns: 44px 1fr; gap:12px; align-items:center; margin-bottom:12px; }
+  .sw i { width:44px; height:44px; border-radius:10px; border:1px solid var(--line); }
+  .sw b { display:block; font-size:.92rem; font-weight:600; } .sw span { color:var(--muted); font-size:.8rem; line-height:1.4; }
+  .sw code { font-size:.78rem; color:var(--fg); opacity:.8; }
+  .glows { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px; }
+  .glow { height:64px; border-radius:10px; border:1px solid var(--line); position:relative; background:radial-gradient(80% 90% at 50% 120%, var(--g), transparent 70%), #0c0705; }
+  .glow small { position:absolute; left:8px; bottom:6px; font-size:.7rem; color:var(--muted); }
+  .gl-title { margin:1.4rem 0 .5rem; }
+  .verdict { margin-top:1.1rem; font-size:.88rem; line-height:1.5; color:var(--muted); }
+  .verdict b { color:var(--fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ReferX palette reference</h1>
+  <p class="lede">Three directions, each shown as a mini hero with the same layout (split headline, object in the gap, rail, description). The gift in each mockup is a simplified stand-in for the 3D object. Orange stays the lead in all of them.</p>
+  <div id="options"></div>
+</div>
+<script>
+const OPTIONS = [
+  { id:'A', name:'Ember and Teal', tag:'My pick',
+    blurb:'Teal is the complement of orange, so the orange gift and card stand out sharply. Feels fresh and trustworthy for a money product.',
+    b1:'#0c0705', b2:'#1b0d07', accent:'#e8571f', accent2:'#3fd0b8', onaccent2:'#06241f', cream:'#f4ebdf', glow:'rgba(232,87,31,.30)',
+    swatches:[['Base','#0c0705','Page background (unchanged)'],['Ember orange','#e8571f','Main buttons, gift, headline accents'],['Teal','#14776b','Surfaces, panels, cards behind text'],['Mint highlight','#3fd0b8','Reward amounts, active dot, link hovers'],['Cream','#f4ebdf','Headline and body text']],
+    glows:[['Gift','rgba(232,87,31,.55)'],['Coins','rgba(242,179,61,.5)'],['Card','rgba(20,119,107,.7)']],
+    verdict:'<b>Best for:</b> making the card slide pop and the whole page feel more premium. <b>Watch:</b> keep text on teal cream, not orange.' },
+  { id:'B', name:'Gold and Rose', tag:'Warmest',
+    blurb:'The most celebratory option. Gold matches the coins already on the page, and rose adds a playful, social feel for sharing and referrals.',
+    b1:'#0c0705', b2:'#1d0b0a', accent:'#e8571f', accent2:'#ff8fa3', onaccent2:'#2a0a12', cream:'#f4ebdf', glow:'rgba(255,143,163,.22)',
+    swatches:[['Base','#0c0705','Page background (unchanged)'],['Ember orange','#e8571f','Main buttons, gift'],['Amber gold','#f2b33d','Coins, reward numbers, stars'],['Soft rose','#ff8fa3','Badges, active dot, confetti accents'],['Cream','#f4ebdf','Headline and body text']],
+    glows:[['Gift','rgba(232,87,31,.55)'],['Coins','rgba(242,179,61,.6)'],['Card','rgba(255,143,163,.5)']],
+    verdict:'<b>Best for:</b> a warm, friendly, consumer feel. <b>Watch:</b> orange, gold and rose are close in hue, so contrast comes from lightness, not color.' },
+  { id:'C', name:'Plum Night', tag:'Most premium',
+    blurb:'A deep plum base replaces plain black, giving a richer, fintech-like look. The violet highlight is the boldest contrast against orange.',
+    b1:'#14081a', b2:'#2a1033', accent:'#e8571f', accent2:'#9b6bff', onaccent2:'#ffffff', cream:'#f4ebdf', glow:'rgba(155,107,255,.24)',
+    swatches:[['Plum base','#14081a','Page background (replaces black)'],['Ember orange','#e8571f','Main buttons, gift'],['Plum mid','#4a1d57','Panels, footers, section bands'],['Violet','#9b6bff','Highlights, active dot, links'],['Cream','#f4ebdf','Headline and body text']],
+    glows:[['Gift','rgba(232,87,31,.55)'],['Coins','rgba(155,107,255,.55)'],['Card','rgba(74,29,87,.9)']],
+    verdict:'<b>Best for:</b> a modern, premium identity. <b>Watch:</b> it moves the brand away from the warm look you asked for, so use violet sparingly.' }
+];
+const root = document.getElementById('options');
+for (const o of OPTIONS) {
+  const sec = document.createElement('section');
+  sec.className = 'option';
+  sec.style.cssText = `--b1:${o.b1};--b2:${o.b2};--accent:${o.accent};--accent2:${o.accent2};--onaccent2:${o.onaccent2};--cream:${o.cream};--glow:${o.glow};`;
+  sec.innerHTML = `
+    <h2>${o.id}. ${o.name} <span class="tag">${o.tag}</span></h2>
+    <p>${o.blurb}</p>
+    <div class="grid">
+      <div class="hero" role="img" aria-label="${o.name} hero mockup">
+        <div class="nav"><span class="logo">ReferX</span><span class="links"><span>Home</span><span>How it works</span><span>Rewards</span><span>About</span></span><span class="login">Login</span></div>
+        <div class="words"><span>Share</span><span>Earn</span></div>
+        <div class="rule"></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="gift"><div class="box"></div><div class="rv"></div><div class="lid"></div><div class="bow"><i></i><i></i></div></div>
+        <div class="chip">+ 25 reward</div>
+        <div class="info"><b><em>Share</em> your link</b>Create your personal ReferX link and send it anywhere.</div>
+        <div class="cta">Sign Up Free</div>
+      </div>
+      <div class="panel">
+        <h3>Palette</h3>
+        ${o.swatches.map(([n,h,u]) => `<div class="sw"><i style="background:${h}"></i><div><b>${n} <code>${h}</code></b><span>${u}</span></div></div>`).join('')}
+        <h3 class="gl-title">Background glow per slide</h3>
+        <div class="glows">${o.glows.map(([n,g]) => `<div class="glow" style="--g:${g}"><small>${n}</small></div>`).join('')}</div>
+        <p class="verdict">${o.verdict}</p>
+      </div>
+    </div>`;
+  root.appendChild(sec);
+}
+</script>
+</body>
+</html>
